@@ -1,0 +1,151 @@
+// ██╗    ██╗ █████╗ ██╗   ██╗██████╗  █████╗ ██████╗ 
+// ██║    ██║██╔══██╗╚██╗ ██╔╝██╔══██╗██╔══██╗██╔══██╗
+// ██║ █╗ ██║███████║ ╚████╔╝ ██████╔╝███████║██████╔╝
+// ██║███╗██║██╔══██║  ╚██╔╝  ██╔══██╗██╔══██║██╔══██╗
+// ╚███╔███╔╝██║  ██║   ██║   ██████╔╝██║  ██║██║  ██║
+//  ╚══╝╚══╝ ╚═╝  ╚═╝   ╚═╝   ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝
+{
+    //***************************
+    //* General Configuration   *
+    //***************************
+    "layer": "top",
+    "position": "top",
+    "margin": "10 10 0 10",
+    "spacing": 4,
+    "height": 32,
+    //***************************
+    //* Module Layout           *
+    //***************************
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "custom/pacman",
+        "keyboard-state",
+        "backlight",
+        "custom/hyprsunset",
+        "pulseaudio",
+        "custom/bluetooth",
+        "network"
+    ],
+    //***************************
+    //* Hyprland Modules        *
+    //***************************
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "persistent-workspaces": {
+            "*": 5
+        },
+        "sort-by-number": true
+    },
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 30,
+        "separate-outputs": true,
+        "rewrite": {
+            "": "Hyprland"
+        }
+    },
+    //***************************
+    //* System Modules          *
+    //***************************
+    "keyboard-state": {
+        "capslock": true,
+        "format": "{name} {icon}",
+        "format-icons": {
+            "locked": "󰌾",
+            "unlocked": "󰌿"
+        }
+    },
+    "clock": {
+        "format": "󰥔  {:%a, %d %b  %I:%M %p}",
+        "format-alt": "󰥔  {:%Y-%m-%d  %I:%M %p}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon}  {percent}%",
+        "format-icons": [
+            "󰃞",
+            "󰃟",
+            "󰃝",
+            "󰃠",
+            "󰃚",
+            "󰃛"
+        ],
+        "min-length": 7,
+        "tooltip-format": "Brightness: {percent}%"
+    },
+    "pulseaudio": {
+        "reverse-scrolling": 1,
+        "format": "{icon} {volume}%",
+        "format-bluetooth": "{icon} 󰂯 {volume}%",
+        "format-bluetooth-muted": "{icon} 󰂲 󰂯",
+        "format-muted": "󰸈",
+        "format-source": "󰍬  {volume}%",
+        "format-source-muted": "󰍭",
+        "format-icons": {
+            "headphone": "󰋋",
+            "hands-free": "󰋎",
+            "headset": "󰋎",
+            "phone": "󰄜",
+            "portable": "󰄜",
+            "car": "󰄋",
+            "default": [
+                "󰕿",
+                "󰖀",
+                "󰕾"
+            ]
+        },
+        "on-click": "pavucontrol",
+        "on-right-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
+        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%",
+        "tooltip-format": "{icon} {desc} | {volume}%"
+    },
+    "network": {
+        "format-wifi": "󰤨  {essid} ({signalStrength}%)",
+        "format-ethernet": "󰈀  {ipaddr}/{cidr}",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "format-linked": "󰌙  {ifname} (No IP)",
+        "format-disconnected": "󰤮  Disconnected",
+        "on-click": "iwdgui",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)"
+    },
+    "tray": {
+        "hide-on-empty": true,
+        "icon-size": 18,
+        "spacing": 8
+    },
+    //***************************
+    //* Custom Modules          *
+    //***************************
+    "custom/pacman": {
+        "format": "󰮯  {}",
+        "interval": 7200,
+        "exec": "(checkupdates; yay -Qu) | wc -l",
+        "exec-if": "which checkupdates && which yay",
+        "on-click": "kitty --title 'System Update' -e sh -c 'yay -Syu; echo \"Done - Press enter to exit\"; read'",
+        "tooltip": true
+    },
+    "custom/bluetooth": {
+        "format": "{}",
+        "interval": 15,
+        "exec": "~/.config/waybar/scripts/bluetooth.sh",
+        "on-click": "overskride",
+        "tooltip": true
+    },
+    "custom/hyprsunset": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "$HOME/.config/waybar/scripts/hyprsunset-status.sh",
+        "on-click": "$HOME/.config/waybar/scripts/toggle-hyprsunset.sh; sleep 0.1; pkill -SIGRTMIN+2 waybar",
+        "interval": 5,
+        "tooltip": true
+    }
+}
